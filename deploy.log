@@ -1,0 +1,159 @@
+Deploy started: Sat 27 Dec 19:24:56 GMT 2025
+Checking SSH connectivity to jack@192.168.0.121...
+Note: passwordless SSH not available or host unreachable. You may be prompted for a password.
+ERROR: local file not found: devEnv/python_workspace/monitor.py
+Deploy started: Sat 27 Dec 19:29:04 GMT 2025
+Local base: /home/jack/devEnv/python_workspace
+Checking SSH connectivity to jack@192.168.0.121...
+Note: passwordless SSH not available or host unreachable. You may be prompted for a password.
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/core
+Copying /home/jack/devEnv/python_workspace/monitor.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/core/
+OK: monitor.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/drivers/ADC_26_click
+Copying /home/jack/devEnv/python_workspace/read_adc_smbus.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/drivers/ADC_26_click/
+OK: read_adc_smbus.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/index.html -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: index.html
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/app.js -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: app.js
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/api
+Copying /home/jack/devEnv/python_workspace/app.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/api/
+OK: app.py
+Deploy finished: Sat 27 Dec 19:30:01 GMT 2025
+Deploy started: Sat 27 Dec 19:33:44 GMT 2025
+Local base: /home/jack/devEnv/python_workspace
+Checking SSH connectivity to jack@192.168.0.121...
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/core
+Copying /home/jack/devEnv/python_workspace/monitor.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/core/
+OK: monitor.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/drivers/ADC_26_click
+Copying /home/jack/devEnv/python_workspace/read_adc_smbus.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/drivers/ADC_26_click/
+OK: read_adc_smbus.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/index.html -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: index.html
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/app.js -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: app.js
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/api
+Copying /home/jack/devEnv/python_workspace/app.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/api/
+OK: app.py
+Deploy finished: Sat 27 Dec 19:33:53 GMT 2025
+Deploy started: Sat 27 Dec 20:00:34 GMT 2025
+Local base: /home/jack/devEnv/python_workspace
+Checking SSH connectivity to jack@192.168.0.121...
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/core
+Copying /home/jack/devEnv/python_workspace/monitor.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/core/
+OK: monitor.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/drivers/ADC_26_click
+Copying /home/jack/devEnv/python_workspace/read_adc_smbus.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/drivers/ADC_26_click/
+OK: read_adc_smbus.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/index.html -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: index.html
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/app.js -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: app.js
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/api
+Copying /home/jack/devEnv/python_workspace/app.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/api/
+OK: app.py
+Restarting services on jack@192.168.0.121: api.service,monitor.service
+ERROR: failed to restart one or more services on remote host
+Deploy started: Sat 27 Dec 20:45:03 GMT 2025
+Local base: /home/jack/devEnv/python_workspace
+Checking SSH connectivity to jack@192.168.0.121...
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/core
+Copying /home/jack/devEnv/python_workspace/monitor.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/core/
+OK: monitor.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/drivers/ADC_26_click
+Copying /home/jack/devEnv/python_workspace/read_adc_smbus.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/drivers/ADC_26_click/
+OK: read_adc_smbus.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/index.html -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: index.html
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/app.js -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: app.js
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/api
+Copying /home/jack/devEnv/python_workspace/app.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/api/
+OK: app.py
+Restarting services on jack@192.168.0.121: api.service,monitor.service
+ERROR: failed to restart one or more services on remote host
+Deploy started: Sat 27 Dec 20:53:22 GMT 2025
+Local base: /home/jack/devEnv/python_workspace
+Checking SSH connectivity to jack@192.168.0.121...
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/core
+Copying /home/jack/devEnv/python_workspace/monitor.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/core/
+OK: monitor.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/drivers/ADC_26_click
+Copying /home/jack/devEnv/python_workspace/read_adc_smbus.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/drivers/ADC_26_click/
+OK: read_adc_smbus.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/index.html -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: index.html
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/app.js -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: app.js
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/api
+Copying /home/jack/devEnv/python_workspace/app.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/api/
+OK: app.py
+Deploy finished: Sat 27 Dec 20:53:31 GMT 2025
+Deploy started: Sat 27 Dec 20:57:40 GMT 2025
+Local base: /home/jack/devEnv/python_workspace
+Checking SSH connectivity to jack@192.168.0.121...
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/core
+Copying /home/jack/devEnv/python_workspace/monitor.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/core/
+OK: monitor.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/drivers/ADC_26_click
+Copying /home/jack/devEnv/python_workspace/read_adc_smbus.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/drivers/ADC_26_click/
+OK: read_adc_smbus.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/index.html -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: index.html
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/app.js -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: app.js
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/api
+Copying /home/jack/devEnv/python_workspace/app.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/api/
+OK: app.py
+Deploy finished: Sat 27 Dec 20:57:49 GMT 2025
+Deploy started: Sun 28 Dec 08:15:39 GMT 2025
+Local base: /home/jack/devEnv/python_workspace
+Checking SSH connectivity to jack@192.168.0.121...
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/core
+Copying /home/jack/devEnv/python_workspace/monitor.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/core/
+OK: monitor.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/drivers/ADC_26_click
+Copying /home/jack/devEnv/python_workspace/read_adc_smbus.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/drivers/ADC_26_click/
+OK: read_adc_smbus.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/index.html -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: index.html
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/devEnv/python_workspace/app.js -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: app.js
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/api
+Copying /home/jack/devEnv/python_workspace/app.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/api/
+OK: app.py
+Deploy finished: Sun 28 Dec 08:15:48 GMT 2025
+Deploy started: Sun 28 Dec 11:48:52 GMT 2025
+Local base: /home/jack/projects/automated_greenhouse
+Checking SSH connectivity to jack@192.168.0.121...
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/core
+Copying /home/jack/projects/automated_greenhouse/monitor.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/core/
+OK: monitor.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/drivers/ADC_26_click
+Copying /home/jack/projects/automated_greenhouse/read_adc_smbus.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/drivers/ADC_26_click/
+OK: read_adc_smbus.py
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/projects/automated_greenhouse/index.html -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: index.html
+Ensuring remote directory exists: /home/projects/automated_greenhouse/web
+Copying /home/jack/projects/automated_greenhouse/app.js -> jack@192.168.0.121:/home/projects/automated_greenhouse/web/
+OK: app.js
+Ensuring remote directory exists: /home/projects/automated_greenhouse/src/api
+Copying /home/jack/projects/automated_greenhouse/app.py -> jack@192.168.0.121:/home/projects/automated_greenhouse/src/api/
+OK: app.py
+Deploy finished: Sun 28 Dec 11:49:01 GMT 2025
