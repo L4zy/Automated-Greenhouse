@@ -4,7 +4,7 @@ IFS=$'\n\t'
 
 # Defaults (override with flags)
 REMOTE_USER="jack"
-REMOTE_HOST="192.168.0.121"
+REMOTE_HOST="192.168.0.120"
 REMOTE_BASE="/home/projects/automated_greenhouse"
 LOCAL_BASE=""   # if empty, will default to current working dir
 LOGFILE="./deploy.log"
@@ -46,6 +46,7 @@ fi
 FILES=(
   "monitor.py src/core"
   "read_adc_smbus.py src/drivers/ADC_26_click"
+  "temp_and_hum_23_click.py src/drivers/temp_hum_23_click"
   "index.html web"
   "app.js web"
   "app.py src/api"
