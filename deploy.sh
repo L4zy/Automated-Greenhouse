@@ -46,11 +46,12 @@ fi
 FILES=(
   "monitor.py src/core"
   "read_adc_smbus.py src/drivers/ADC_26_click"
-  "temp_and_hum_23_click.py src/drivers/temp_hum_23_click"
+  #"temp_and_hum_23_click.py src/drivers/temp_hum_23_click"
   "index.html web"
   "app.js web"
   "app.py src/api"
-)
+  "run_greenhouse.sh")
+  
 
 echo "Deploy started: $(date)" | tee -a "$LOGFILE"
 echo "Local base: $LOCAL_BASE" | tee -a "$LOGFILE"
