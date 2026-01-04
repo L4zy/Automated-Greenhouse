@@ -1,5 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
+
+# Ensure the script is executable for future runs
+if [ ! -x "$0" ]; then
+    echo "Setting executable bit on $0"
+    chmod +x "$0" || echo "Warning: could not chmod myself"
+fi
+
 
 # Base project directory
 PROJECT_DIR="/home/projects/automated_greenhouse"
