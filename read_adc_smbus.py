@@ -1,4 +1,24 @@
-# src/drivers/soil_probe.py
+"""
+read_adc_smbus.py — Driver for reading soil moisture via an ADS-series ADC over I²C.
+
+This module provides the `SoilProbe` class, a thread‑safe wrapper around an
+ADS-family analog‑to‑digital converter accessed through SMBus (I²C). It is used
+to read a capacitive soil‑moisture probe connected to AIN0 of the ADC.
+
+Key features:
+- Opens and manages an SMBus connection to the ADC device.
+- Triggers single‑shot conversions using the ADS configuration register.
+- Reads raw 12‑bit ADC values, handling byte‑swapping and alignment.
+- Converts raw readings into a normalized moisture percentage based on
+  calibration values (`max_damp` and `max_dry`).
+- Provides convenience helpers for retrieving both raw ADC values and
+  calculated voltages.
+- Includes a CLI test utility for interactive debugging and calibration.
+
+This driver is used by higher‑level components (e.g., monitor.py) to obtain
+moisture readings that are then published to Redis or displayed in the web UI.
+"""
+
 from smbus2 import SMBus
 import time
 import threading

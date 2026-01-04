@@ -1,7 +1,23 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Soil</title></head>
+<!--
+index.html — Web UI for the automated greenhouse.
+
+This page displays the live soil moisture reading and a real‑time
+Chart.js graph. It connects to the Flask‑Socket.IO backend, which
+streams sensor data published by the BeagleBone’s monitor service.
+-->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Soil</title>
+</head>
 <body>
   <h1>Soil moisture: <span id="moist">—</span>%</h1>
-  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
-  <script src="/app.js"></script>
-</body></html>
 
+  <canvas id="moistChart" width="400" height="200"></canvas>
+
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
