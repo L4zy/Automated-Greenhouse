@@ -46,10 +46,11 @@ fi
 FILES=(
   "monitor.py src/core"
   "read_adc_smbus.py src/drivers/ADC_26_click"
-  #"temp_and_hum_23_click.py src/drivers/temp_hum_23_click"
   "index.html web"
   "app.js web"
   "app.py src/api"
+  "init_db.py scripts"
+  "write_behind.py src/utils"
   "run_greenhouse.sh")
   
 

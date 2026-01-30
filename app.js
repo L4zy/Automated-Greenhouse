@@ -1,18 +1,8 @@
 /**
- * app.js — Real‑time soil moisture display and chart renderer.
+ * app.js — Real‑time + historical soil moisture graph.
  *
- * This script connects to the Flask‑Socket.IO backend and listens for
- * `soil:reading` events published by the BeagleBone’s monitoring service.
- * Each event contains a moisture value and timestamp, which are used to:
- *
- *   • Update the live numeric moisture reading on the page.
- *   • Append a new data point to a scrolling Chart.js line graph.
- *   • Maintain a fixed‑length history buffer for efficient rendering.
- *
- * The chart uses a lightweight category‑based x‑axis (human‑readable
- * timestamps) to avoid requiring time‑adapter libraries, making it ideal
- * for embedded systems. The script runs entirely in the browser and
- * provides a smooth, real‑time visualisation of soil moisture levels.
+ * Loads 365‑day history from Flask (/history) and plots it,
+ * then listens for live updates via Socket.IO and appends them.
  */
 
 const socket = io();
@@ -25,7 +15,7 @@ const canvas = document.getElementById('moistChart');
 const ctx = canvas.getContext('2d');
 
 const data = {
-  labels: [],      // human-readable timestamps
+  labels: [],
   datasets: [{
     label: 'Soil Moisture (%)',
     data: [],
@@ -44,7 +34,6 @@ const config = {
     responsive: true,
     scales: {
       x: {
-        // default 'category' scale – no adapter needed
         ticks: {
           maxRotation: 0,
           autoSkip: true,
@@ -61,23 +50,48 @@ const config = {
 
 const chart = new Chart(ctx, config);
 
-// Handle incoming readings
+// ------------------------------------------------------------
+// Load 365‑day history from Flask
+// ------------------------------------------------------------
+async function loadHistory() {
+  try {
+    const res = await fetch('/history?days=365');
+    const history = await res.json();
+
+    history.forEach(point => {
+      const ts = new Date(point.ts * 1000);
+      const label = ts.toLocaleDateString() + " " + ts.toLocaleTimeString();
+
+      data.labels.push(label);
+      data.datasets[0].data.push(point.value);
+    });
+
+    chart.update();
+    console.log(`Loaded ${history.length} historical points`);
+  } catch (err) {
+    console.error("Failed to load history:", err);
+  }
+}
+
+// Load history before live updates start
+loadHistory();
+
+// ------------------------------------------------------------
+// Live updates via Socket.IO
+// ------------------------------------------------------------
 socket.on('soil:reading', payload => {
-  // payload should contain: value, ts
   const value = Number(payload.value);
   const ts = new Date(payload.ts * 1000);
 
   // Update text
   el.textContent = value.toFixed(1);
 
-  // Format timestamp for label
+  // Add to chart
   const label = ts.toLocaleTimeString();
-
-  // Push to chart
   data.labels.push(label);
   data.datasets[0].data.push(value);
 
-  // Keep last N points (optional)
+  // Keep last N live points (optional)
   const MAX_POINTS = 200;
   if (data.labels.length > MAX_POINTS) {
     data.labels.shift();

@@ -10,15 +10,17 @@ This module:
 
 import json
 import logging
-from flask import Flask, send_from_directory
-from flask_socketio import SocketIO
-import redis
-from pathlib import Path
 import time
+import redis
+import sqlite3
+from pathlib import Path
+from flask import Flask, send_from_directory, request, jsonify
+from flask_socketio import SocketIO
 
 # Define paths
 BASE_DIR = Path(__file__).resolve().parents[2]
 STATIC_DIR = BASE_DIR / "web"
+DB_PATH = BASE_DIR / "data" / "moisture.db"
 
 # Configuration
 REDIS_URL = "redis://127.0.0.1:6379/0"
@@ -67,6 +69,26 @@ def _redis_subscriber_loop(redis_url=REDIS_URL, channel=CHANNEL):
             time.sleep(0.01)
         except Exception:
             time.sleep(0.01)
+
+@app.route('/history')
+def history():
+    """Return historical moisture readings from SQLite."""
+    days = float(request.args.get('days', 365))
+    now = time.time()
+    start_ts = now - days * 86400  # seconds
+
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+
+    cur.execute(
+        "SELECT ts, value FROM moisture_readings WHERE ts >= ? ORDER BY ts ASC",
+        (start_ts,)
+    )
+    rows = cur.fetchall()
+    conn.close()
+
+    history = [{"ts": ts, "value": value} for ts, value in rows]
+    return jsonify(history)
 
 def start_redis_listener():
     socketio.start_background_task(_redis_subscriber_loop)

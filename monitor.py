@@ -1,48 +1,58 @@
 """
-monitor.py — Soil moisture acquisition and Redis publisher for the automated greenhouse.
-
-This module continuously reads moisture values from the ADC‑26 Click soil probe
-(using the SoilProbe driver) and publishes each reading to a Redis pub/sub
-channel. The data is formatted as a JSON payload containing:
-
-    - sensor ID ("adc0")
-    - moisture value as a percentage
-    - units ("%")
-    - UNIX timestamp
-
-The `run()` loop executes at a configurable polling interval (default: 5 seconds)
-and broadcasts each reading to the Redis channel defined by CHANNEL. Other
-components—such as the Flask + Socket.IO web server—subscribe to this channel
-to provide real‑time updates to the browser.
+monitor.py — Reads soil moisture from the ADC and publishes to Redis
+while asynchronously writing readings to SQLite for long-term storage.
 """
 
 import time
 import json
 import redis
+from pathlib import Path
 from drivers.ADC_26_click.read_adc_smbus import SoilProbe
+from utils.write_behind import SQLiteWriter
+
 
 REDIS_URL = "redis://127.0.0.1:6379/0"
 CHANNEL = "soil:reading"
 POLL_INTERVAL = 5.0
 
+# Path to SQLite database
+DB_PATH = Path(__file__).resolve().parents[2] / "data" / "moisture.db"
+
 def run(poll_interval=POLL_INTERVAL, redis_url=REDIS_URL):
+    # Redis connection
     r = redis.from_url(redis_url, decode_responses=True)
+
+    # SQLite write-behind thread
+    writer = SQLiteWriter(DB_PATH)
+    writer.start()
+
+    # Soil probe
     sp = SoilProbe()
+
     while True:
         try:
             dryness = sp.read_probe()
+            ts = time.time()
+
             payload = {
                 "sensor": "adc0",
                 "value": float(dryness),
                 "units": "%",
-                "ts": time.time()
+                "ts": ts
             }
-            # publish JSON string to Redis channel
+
+            # Publish live reading to Redis
             r.publish(CHANNEL, json.dumps(payload))
             print(f"Published to Redis: {payload}")
+
+            # Queue for SQLite write-behind
+            writer.enqueue((ts, float(dryness), "adc0"))
+
         except Exception as e:
             print("Monitor error:", e)
+
         time.sleep(poll_interval)
 
 if __name__ == "__main__":
     run()
+
